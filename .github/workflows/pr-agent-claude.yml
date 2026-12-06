@@ -26,9 +26,10 @@ jobs:
       contents: read
       issues: write
       pull-requests: write
-    uses: Synchain-oss/ci-workflows/.github/workflows/pr-agent.yml@8028e34628bc2276ca978d87ccfc364432742820 # v1.3.1
+    uses: Synchain-oss/ci-workflows/.github/workflows/pr-agent.yml@5d411aa54da0f04eb7fd0ded19e804b79c1d7dde # v1.3.4
     with:
       provider: anthropic
+      reasoning_effort: xhigh
       base_branches: '["*"]'
       secondary_on_bases: '["dev"]'
       # Keep this list identical to pr-agent.yml: the two runs must look at the same files.
