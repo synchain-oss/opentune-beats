@@ -27,7 +27,7 @@ jobs:
       pull-requests: write
       issues: write
       actions: read
-    uses: Synchain-oss/ci-workflows/.github/workflows/claude-review.yml@8028e34628bc2276ca978d87ccfc364432742820 # v1.3.1
+    uses: Synchain-oss/ci-workflows/.github/workflows/claude-review.yml@faaf396d7cdc2e98951f3745fe8badcac3efceb7 # v2.0.0
     with:
       # In priority order.
       focus: |
