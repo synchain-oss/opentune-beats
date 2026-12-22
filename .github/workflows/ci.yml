@@ -11,9 +11,10 @@ name: CI
 # newest check of that name is the one a required check reads. The suite is small (one crate, two
 # targets), and a check that only runs on some branches is a check that surprises you on the merge.
 #
-# The single required check is `beats-gate`: it fails when any job below fails, was cancelled or
-# was skipped. A required check must not be filtered by paths, and must not be skipped, so
-# `beats-gate` runs with `if: always()` and only inspects the results of its `needs`.
+# The one required check of this workflow is `beats-gate` (`branch-gate` in branch-gate.yml is
+# required too): it fails when any job below fails, was cancelled or was skipped. A required check
+# must not be filtered by paths, and must not be skipped, so `beats-gate` runs with `if: always()`
+# and only inspects the results of its `needs`.
 #
 # This workflow reads no secret, so a pull request from a fork (once a maintainer approves the
 # run) executes exactly the same checks.
@@ -377,9 +378,9 @@ jobs:
           done
           exit "$status"
 
-  # The only required check. Every job above must have succeeded; a skipped or cancelled job is a
-  # failure here, so a required check can never pass because a job silently did not run. No skip is
-  # accepted, not even on a pull-request edit: an edit re-runs every job, so the newest
+  # The only required check of this workflow. Every job above must have succeeded; a skipped or
+  # cancelled job is a failure here, so a required check can never pass because a job silently did
+  # not run. No skip is accepted, not even on a pull-request edit: an edit re-runs every job, so the newest
   # `beats-gate` of a commit always reflects a full run of that commit.
   beats-gate:
     name: beats-gate

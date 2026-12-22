@@ -34,8 +34,10 @@ Naming rules:
    `prod` after review. `prod` is the only branch releases are built from. The version must be
    `x.y.z`: only final versions are released, never a pre-release (no `-rc.1` or similar suffix);
    the preflight job and `scripts/release-notes.mjs` both reject anything else.
-2. **Check for release blockers.** Run both searches. If either one lists an issue, hold the release
-   until that issue is closed; a command that fails does not count as a pass.
+2. **Check for release blockers.** Both labels must exist in the repository (`gh label list`): a
+   search for a missing label returns an empty list, not an error. Run both searches. If either one
+   lists an issue, hold the release until that issue is closed and its fix is on `prod` (merge `dev`
+   into `prod` again), then repeat this step; a command that fails does not count as a pass.
 
    ```bash
    gh issue list -R synchain-oss/opentune-beats --search "is:issue is:open label:flag/release-blocker"

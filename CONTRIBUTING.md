@@ -83,7 +83,7 @@ node scripts/ci-checks.mjs assets    # 无音频与模型文件
 node scripts/ci-checks.mjs pull-request-target
 ```
 
-依赖许可由 `cargo deny` 检查（`deny.toml`；CI 的 `licenses` job）。合并到 `dev` 的必需检查是
+依赖许可由 `cargo deny` 检查（`deny.toml`；CI 的 `licenses` job）。合并到 `dev` / `prod` 的必需检查是
 `beats-gate`（CI 各 job 的汇总）与 `branch-gate`。
 
 `node scripts/ci-checks.mjs` 的文本检查扫描**已跟踪与未被忽略的文件**；被 `.gitignore` 忽略的（如本地
