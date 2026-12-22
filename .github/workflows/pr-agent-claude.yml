@@ -29,6 +29,7 @@ jobs:
     uses: Synchain-oss/ci-workflows/.github/workflows/pr-agent.yml@faaf396d7cdc2e98951f3745fe8badcac3efceb7 # v2.0.0
     with:
       provider: anthropic
+      reasoning_effort: xhigh
       base_branches: '["*"]'
       secondary_on_bases: '["dev"]'
       # Keep this list identical to pr-agent.yml: the two runs must look at the same files.
