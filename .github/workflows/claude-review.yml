@@ -12,8 +12,8 @@ name: Claude PR Review
 #
 # The tool boundary (no shell, Read / Glob / Grep and inline comments only), the deny list, the
 # symlink refusal, the diff pre-fetch, the checkout, the timeout and the concurrency group all live
-# in Synchain-oss/ci-workflows. This file holds only what is specific to this repository: the
-# review focus and the extra prompt.
+# in Synchain-oss/ci-workflows. This file holds only the model and what is specific to this
+# repository: the review focus and the extra prompt.
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
