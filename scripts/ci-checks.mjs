@@ -14,7 +14,8 @@
 //                         HEAD_REF, PR_AUTHOR)
 //   branch                source branch rules of a pull request into dev or prod
 //                         (env: BASE_REF, HEAD_REF, HEAD_REPO, REPO)
-//   commits               sign-off, attribution and identity of the commits in <base>..HEAD
+//   commits               sign-off, attribution and identity of the commits in <base>..HEAD, less
+//                         those already on the default branch for a pull request into feature/*
 //                         (env: as for scope)
 //   files                 AI attribution in every text file of the repository
 //   privacy               personal paths and e-mail addresses outside the project's own
@@ -502,7 +503,7 @@ export function sameRepoPullRequestScope({ baseRef, defaultBranch, fromDependabo
   return {
     ...strict,
     exclude: [`origin/${defaultBranch}`],
-    reason: `${reason}, for the commits it adds (those already on ${defaultBranch} passed its checks)`,
+    reason: `${reason}, for the commits it adds (those already on ${defaultBranch} are left out)`,
   };
 }
 
