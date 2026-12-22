@@ -4,8 +4,8 @@ name: PR Agent Code Review
 
 # pr-agent (describe / review / improve), DeepSeek V4.1 Flash through OpenCode Go, billed per call.
 #
-# Only on a pull request into dev: sub-pull-requests into feature/** are reviewed by
-# claude-review.yml and pr-agent-claude.yml, and this run is the primary reviewer where it runs.
+# Only on a pull request into dev, the base of every feat/* branch; this run is the primary
+# reviewer there. claude-review.yml and pr-agent-claude.yml run on every base branch.
 # It runs again on every push; draft, fork and bot pull requests are skipped by the central
 # workflow. The model (one model, no fallback), the limits, the timeouts and the pinned pr-agent
 # image all live in Synchain-oss/ci-workflows/pr-agent.yml; this file holds only the ignore list.
