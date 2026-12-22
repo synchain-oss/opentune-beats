@@ -26,7 +26,8 @@ WAV，输出节拍、小节首拍与 tempo map 的 JSON，供 OpenTune MCP Serve
 git commit -s
 ```
 
-本项目采用 DCO，**不采用 CLA**。这条由 `branch-gate` 机器强制（PR → `dev` / `prod`；合并提交豁免）。
+本项目采用 DCO，**不采用 CLA**。这条由机器强制：到 `dev` / `prod` 的 PR 由 `branch-gate` 查，
+到 `feature/**` 的 PR 和 push 由 CI 的 `compliance` job 查；合并提交豁免。
 忘签的补救：
 
 ```
@@ -43,8 +44,9 @@ git rebase --signoff      # 一段区间
 - **内部贡献者**：每个功能从最新的 `dev` 新开一条主支线 `feature/<name>`，几个功能可以同时各有一条，不设
   长期共用的 `feature/v1`。具体工作从所属的主支线拉出子支线 `feat/<slug>`，PR 合回同一条主支线；一张卡一条
   子支线一个 PR。
-  - 子支线的 PR 在 CI 通过、所有评论处理完、review 干净后可以合入主支线，agent 也可以合。用 merge commit，
-    或在 squash 说明里写上 `Signed-off-by`，否则主支线上的提交检查会失败。
+  - 子支线的 PR 在 CI 通过、所有评论处理完、review 干净后可以合入主支线，agent 也可以合。用维护者的
+    GitHub 账号合并，否则主支线进 `dev` 时过不了身份检查；用 merge commit，或在 squash 说明里写上
+    `Signed-off-by: DLsnows <noreply@synchain.ca>`，否则主支线上的提交检查会失败。
   - 主支线合入 `dev` 只由维护者执行。`feat/*` 也可以直接提 PR 到 `dev`，同样由维护者合并。
 - same-repo 的 PR：到 `dev` 只接受来自 `feat/*` / `feature/*`（外加 `dependabot/*`）的分支；到 `prod`
   只接受 `dev`。

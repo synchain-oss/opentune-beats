@@ -18,7 +18,7 @@
 - `dev` 是默认分支，`prod` 是发布分支；`prod` 只接受来自 `dev` 的 PR。
 - 每个功能从最新的 `dev` 新开一条主支线 `feature/<name>`；几个功能可以同时各有一条，不设长期共用的 `feature/v1`。
 - 具体工作在子支线 `feat/<slug>` 上做：从所属的 `feature/<name>` 拉出，做完提 PR 合回同一条 `feature/<name>`。
-- 子支线的 PR：CI 通过、所有评论处理完、review 干净后可以合入主支线，agent 也可以合。用 merge commit，或在 squash 说明里写上 `Signed-off-by`，否则主支线上的提交检查会失败。
+- 子支线的 PR：CI 通过、所有评论处理完、review 干净后可以合入主支线，agent 也可以合。用维护者的 GitHub 账号合并，否则主支线进 `dev` 时过不了身份检查；用 merge commit，或在 squash 说明里写上 `Signed-off-by: DLsnows <noreply@synchain.ca>`，否则主支线上的提交检查会失败。
 - `feature/<name>` → `dev`、`dev` → `prod` 只由维护者合并。`feat/*` 也可以直接提 PR 到 `dev`，同样由维护者合并。
 
 ## 2. 输出契约
