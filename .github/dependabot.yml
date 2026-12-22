@@ -18,7 +18,7 @@ updates:
     groups:
       github-actions:
         patterns: ["*"]
-    labels: ["type/deps"]
+    labels: ["type/deps", "prio/P3"]
     commit-message:
       prefix: ci
       include: scope
@@ -34,7 +34,7 @@ updates:
     groups:
       cargo:
         patterns: ["*"]
-    labels: ["type/deps"]
+    labels: ["type/deps", "prio/P3"]
     commit-message:
       prefix: chore
       include: scope
