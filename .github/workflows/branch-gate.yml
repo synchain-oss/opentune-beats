@@ -2,10 +2,10 @@
 # SPDX-License-Identifier: MIT
 name: Branch Gate
 
-# Source branch, DCO and identity rules for a pull request into dev or prod. The required CI check
-# is `beats-gate` in ci.yml; this workflow is a separate gate because its rules only apply to a
-# pull request into dev or prod, and a check that is required but does not run would block every
-# other pull request forever. The job is named `branch-gate` and has no `if:`.
+# Source branch, DCO and identity rules for a pull request into dev or prod. This is a
+# separate gate from `beats-gate` in ci.yml because its rules only apply to a pull request into dev
+# or prod. Both checks are required on dev and prod. The job is named `branch-gate` and has no
+# `if:`, because a check that is required but does not run would block the pull request forever.
 #
 # The rules live in scripts/ci-checks.mjs; this file only passes the GitHub event context through
 # `env:`.
