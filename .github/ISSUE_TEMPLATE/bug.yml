@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Synchain
+# SPDX-License-Identifier: MIT
+name: 缺陷报告 / Bug report
+description: 报告错误的行为或显示 / Report incorrect behavior or display
+labels: [type/bug, status/needs-triage]
+body:
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际发生了什么？ / What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期是什么？ / What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: 复现步骤 / Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: 版本与环境 / Version and environment
+      description: >-
+        填写 `opentune-beats --version` 的输出、操作系统与架构，以及输入 WAV 的采样率和声道数。请不要上传商业歌曲，可以用很短的合成音频代替。
+        / Include the output of `opentune-beats --version`, your OS and architecture, and the sample rate
+        and channel count of the input WAV. Do not upload a commercial track; a short synthetic sample
+        is enough.
