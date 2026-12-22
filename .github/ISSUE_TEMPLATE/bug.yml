@@ -4,6 +4,12 @@ name: 缺陷报告 / Bug report
 description: 报告错误的行为或显示 / Report incorrect behavior or display
 labels: [type/bug, status/needs-triage]
 body:
+  - type: markdown
+    attributes:
+      value: >-
+        安全问题（例如特制 WAV 导致崩溃或内存失控）请不要在这里公开，按仓库的 SECURITY.md 私密报告。
+        / Do not report security issues here (for example a crafted WAV that crashes the tool or
+        exhausts memory); follow SECURITY.md in this repository to report them privately.
   - type: textarea
     id: actual
     attributes:
@@ -20,6 +26,10 @@ body:
     id: reproduction
     attributes:
       label: 复现步骤 / Steps to reproduce
+      description: >-
+        请附上完整命令、退出码和 stdout 的 JSON。命令和 stderr 可能含完整路径，粘贴前请去掉个人目录。
+        / Include the full command, the exit code and the JSON from stdout. The command and stderr may
+        contain full paths; remove personal directories before pasting.
     validations:
       required: true
   - type: textarea
