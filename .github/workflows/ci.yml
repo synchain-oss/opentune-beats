@@ -20,7 +20,7 @@ name: CI
 on:
   pull_request:
     branches: [dev, prod, "feature/**"]
-    # `edited` covers a changed base (a sub-pull-request retargeted at dev) and an edited title or
+    # `edited` covers a changed base (a pull request retargeted at dev) and an edited title or
     # body: both change what the attribution check sees on the same commit.
     types: [opened, synchronize, reopened, ready_for_review, edited]
   push:

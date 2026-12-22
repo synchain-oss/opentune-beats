@@ -15,7 +15,8 @@
 
 ## 1. 分支
 
-- `dev`（默认）、`prod`；主支线 `feature/v1`；子支线 `feat/<slug>`，PR base 为 `feature/v1`。
+- `dev`（默认）是唯一的工作主线，`prod` 是发布分支。从 `dev` 开 `feat/<slug>`，PR base 为 `dev`，由维护者合并；`prod` 只接受来自 `dev` 的 PR。
+- `feature/v1` 已停用：不再从它开分支，也不再向它提 PR。
 
 ## 2. 输出契约
 
