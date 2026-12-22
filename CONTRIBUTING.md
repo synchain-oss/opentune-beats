@@ -26,7 +26,8 @@ WAV，输出节拍、小节首拍与 tempo map 的 JSON，供 OpenTune MCP Serve
 git commit -s
 ```
 
-本项目采用 DCO，**不采用 CLA**。这条由 `branch-gate` 机器强制（PR → `dev` / `prod`；合并提交豁免）。
+本项目采用 DCO，**不采用 CLA**。这条由机器强制：到 `dev` / `prod` 的 PR 由 `branch-gate` 查，
+到 `feature/**` 的 PR 和 push 由 CI 的 `compliance` job 查；合并提交豁免。
 忘签的补救：
 
 ```
@@ -40,8 +41,13 @@ git rebase --signoff      # 一段区间
 ## 3. 分支模型
 
 - 默认分支是 `dev`；`prod` 是发布分支，版本 tag 打在 `prod` 上。两者都只由维护者在审核后合入。
-- **内部贡献者**：从 `dev` 开 `feat/<slug>` 分支，PR 回 `dev`，由维护者审核后合并。一张卡一条分支一个 PR。
-  原来的主支线 `feature/v1` 已停用，不再从它开分支，也不再向它提 PR。
+- **内部贡献者**：每个功能从最新的 `dev` 新开一条主支线 `feature/<name>`，几个功能可以同时各有一条，不设
+  长期共用的 `feature/v1`。具体工作从所属的主支线拉出子支线 `feat/<slug>`，PR 合回同一条主支线；一张卡一条
+  子支线一个 PR。
+  - 子支线的 PR 在 CI 通过、所有评论处理完、review 干净后可以合入主支线，agent 也可以合。用维护者的
+    GitHub 账号合并，否则主支线进 `dev` 时过不了身份检查；用 merge commit，或在 squash 说明里写上
+    `Signed-off-by: DLsnows <noreply@synchain.ca>`，否则主支线上的提交检查会失败。
+  - 主支线合入 `dev` 只由维护者执行。`feat/*` 也可以直接提 PR 到 `dev`，同样由维护者合并。
 - same-repo 的 PR：到 `dev` 只接受来自 `feat/*` / `feature/*`（外加 `dependabot/*`）的分支；到 `prod`
   只接受 `dev`。
 - **外部贡献者**：fork 本仓 → 用**任意分支名**（请不要用 `dev` / `prod` / `feature/*`）→ PR 到 `dev`。
@@ -120,7 +126,8 @@ node bench/score.mjs --map bench/maps/gaps.json --analysis bench/out/gaps.json
 - 维护者一般在 3 个工作日内首次响应；小改动更快，大改动请先开 issue 对齐。
 - 每个 same-repo PR 都会跑自动化 review。**处理完所有 comment，不止 bot 的**：行内评论、review 正文与
   总结里的条目都算，逐条回复、修改或说明不改的理由，然后 Resolve。bot 的意见不必照单全收，但必须回应。
-- 未解决的对话会阻止合并。PR 的合并由维护者执行，不使用 auto-merge。
+- 对话全部解决后才能合并（到 `dev` / `prod` 的 PR 由分支保护强制）。到 `dev` / `prod` 的 PR 由维护者合并，子支线
+  合入主支线的规则见 §3。不使用 auto-merge。
 - 安全问题**不要**开公开 issue，走 [SECURITY.md](./SECURITY.md)。
 
 ## 9. 发布流程（仅维护者）

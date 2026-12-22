@@ -5,7 +5,7 @@ name: Claude PR Review
 # Claude code review, on the maintainer's subscription OAuth token. Review only: the job has no
 # write access to the code, and the called workflow gives the model no shell.
 #
-# Every base branch is reviewed; work goes from feat/* into dev, so that is the usual base.
+# Every base branch is reviewed, so a feat/* pull request into its feature/<name> is reviewed too.
 # Draft, fork and Dependabot pull requests are skipped by the central workflow (a pull_request
 # event from a fork is not given secrets). No workflow in this repository uses
 # pull_request_target.
