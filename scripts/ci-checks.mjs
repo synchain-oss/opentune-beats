@@ -476,13 +476,53 @@ export function calledWorkflowScope(defaultBranch, onProd) {
   };
 }
 
+/**
+ * The commit scope of a pull request from a branch of this repository into any base but prod:
+ * project identities only, except for Dependabot's own pull request. Into a feature/* branch the
+ * commits already on the default branch are left out of the range (`exclude`): a pull request that
+ * brings dev into feature/<name> does not add them, and they passed the checks of the pull request
+ * that brought them to dev, which accept Dependabot's and outside contributors' commits. Everything
+ * the pull request itself adds, the merge commit included, stays under the strict rules.
+ * @param {{ baseRef: string, defaultBranch: string, fromDependabot: boolean }} pr
+ * @returns {{ base: string, exclude?: string[], allowExternalAuthors: boolean, allowDependabot: boolean, reason: string }}
+ */
+export function sameRepoPullRequestScope({ baseRef, defaultBranch, fromDependabot }) {
+  const base = `origin/${baseRef}`;
+  if (fromDependabot) {
+    return {
+      base,
+      allowExternalAuthors: false,
+      allowDependabot: true,
+      reason: "Dependabot's pull request: its own commits are exempt",
+    };
+  }
+  const strict = { base, allowExternalAuthors: false, allowDependabot: false };
+  const reason = 'pull request from a branch of this repository: project identities only';
+  if (!/^feature\//.test(baseRef)) return { ...strict, reason };
+  return {
+    ...strict,
+    exclude: [`origin/${defaultBranch}`],
+    reason: `${reason}, for the commits it adds (those already on ${defaultBranch} passed its checks)`,
+  };
+}
+
+/**
+ * The revision arguments that select the commits of a scope for `git log`: `<base>..HEAD`, less
+ * everything reachable from the scope's `exclude` refs.
+ * @param {{ base: string, exclude?: string[] }} scope
+ * @returns {string[]}
+ */
+export function commitRange({ base, exclude = [] }) {
+  return [`${base}..HEAD`, ...(exclude.length > 0 ? ['--not', ...exclude] : [])];
+}
+
 function headIsOnProd() {
   return spawnSync('git', ['merge-base', '--is-ancestor', 'HEAD', 'origin/prod'], { cwd: ROOT, stdio: 'ignore' }).status === 0;
 }
 
 /**
  * Which commits the check covers, and how strictly.
- * @returns {{ base: string, allowExternalAuthors: boolean, allowDependabot: boolean, reason: string }}
+ * @returns {{ base: string, exclude?: string[], allowExternalAuthors: boolean, allowDependabot: boolean, reason: string }}
  */
 function commitScope() {
   const event = process.env.EVENT_NAME || 'pull_request';
@@ -551,14 +591,7 @@ function commitScope() {
       };
     }
     const fromDependabot = prAuthor === DEPENDABOT_NAME && /^dependabot\//.test(headRef ?? '');
-    return {
-      base,
-      allowExternalAuthors: false,
-      allowDependabot: fromDependabot,
-      reason: fromDependabot
-        ? "Dependabot's pull request: its own commits are exempt"
-        : 'pull request from a branch of this repository: project identities only',
-    };
+    return sameRepoPullRequestScope({ baseRef, defaultBranch, fromDependabot });
   }
   throw new Error(`unsupported event ${JSON.stringify(event)}`);
 }
@@ -639,7 +672,8 @@ function report(title, problems, passNote) {
 const CHECKS = {
   scope() {
     const scope = commitScope();
-    log(`commit range ${scope.base}..HEAD — ${scope.reason}`);
+    // Only `base` is an output: the gitleaks step of ci.yml scans the whole <base>..HEAD range.
+    log(`commit range ${commitRange(scope).join(' ')} — ${scope.reason}`);
     process.stdout.write(
       `base=${scope.base}\nallow_external_authors=${String(scope.allowExternalAuthors)}\n` +
         `allow_dependabot=${String(scope.allowDependabot)}\n`,
@@ -663,8 +697,10 @@ const CHECKS = {
 
   commits() {
     const scope = commitScope();
-    log(`commit range ${scope.base}..HEAD — ${scope.reason}`);
-    const commits = parseGitLog(git(['log', `--format=${GIT_LOG_FORMAT}`, `${scope.base}..HEAD`]));
+    const range = commitRange(scope);
+    log(`commit range ${range.join(' ')} — ${scope.reason}`);
+    // A ref missing from the clone makes git fail, so the check fails instead of widening the range.
+    const commits = parseGitLog(git(['log', `--format=${GIT_LOG_FORMAT}`, ...range]));
     return report(
       'commits',
       checkCommits(commits, {
