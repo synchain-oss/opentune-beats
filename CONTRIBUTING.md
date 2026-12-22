@@ -40,11 +40,11 @@ git rebase --signoff      # 一段区间
 ## 3. 分支模型
 
 - 默认分支是 `dev`；`prod` 是发布分支，版本 tag 打在 `prod` 上。两者都只由维护者在审核后合入。
-- **内部贡献者**：主支线是 `feature/v1`；从它开 `feat/<slug>` 子支线，PR 回 `feature/v1`。
-  一张卡一条子支线一个 PR。主支线经维护者预览并明确批准后，才合入 `dev`。
+- **内部贡献者**：从 `dev` 开 `feat/<slug>` 分支，PR 回 `dev`，由维护者审核后合并。一张卡一条分支一个 PR。
+  原来的主支线 `feature/v1` 已停用，不再从它开分支，也不再向它提 PR。
 - same-repo 的 PR：到 `dev` 只接受来自 `feat/*` / `feature/*`（外加 `dependabot/*`）的分支；到 `prod`
   只接受 `dev`。
-- **外部贡献者**：fork 本仓 → 用**任意分支名**（请不要用 `dev` / `prod` / `feature/v1`）→ PR 到 `dev`。
+- **外部贡献者**：fork 本仓 → 用**任意分支名**（请不要用 `dev` / `prod` / `feature/*`）→ PR 到 `dev`。
   - fork PR 只跑**无 secrets** 的检查，且需维护者批准 workflow run 后才开始跑。
   - AI review 不会对 fork PR 自动运行。
   - 本项目**任何 workflow 都不使用 `pull_request_target`**，这是不接受个案豁免的安全禁令。
