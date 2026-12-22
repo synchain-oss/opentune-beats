@@ -18,8 +18,10 @@ import {
   checkAuthor,
   checkCommits,
   checkCommitter,
+  commitRange,
   parseGitLog,
   pullRequestTargetLines,
+  sameRepoPullRequestScope,
 } from './ci-checks.mjs';
 
 const MAINTAINER = 'DLsnows';
@@ -176,4 +178,25 @@ test('calledWorkflowScope: a release on prod adds no commits, a dry run is a man
   assert.equal(dryRun.base, 'origin/dev');
   assert.equal(dryRun.allowExternalAuthors, false);
   assert.equal(dryRun.allowDependabot, false);
+});
+
+test('sameRepoPullRequestScope: into feature/* the commits already on dev are left out', () => {
+  const sync = sameRepoPullRequestScope({ baseRef: 'feature/example', defaultBranch: 'dev', fromDependabot: false });
+  assert.deepEqual(commitRange(sync), ['origin/feature/example..HEAD', '--not', 'origin/dev']);
+  // What the pull request itself adds is still held to project identities.
+  assert.equal(sync.allowExternalAuthors, false);
+  assert.equal(sync.allowDependabot, false);
+});
+
+test('sameRepoPullRequestScope: every other pull request keeps its whole range', () => {
+  for (const baseRef of ['dev', 'feat/example', 'my-feature/example']) {
+    const scope = sameRepoPullRequestScope({ baseRef, defaultBranch: 'dev', fromDependabot: false });
+    assert.deepEqual(commitRange(scope), [`origin/${baseRef}..HEAD`]);
+    assert.equal(scope.allowExternalAuthors, false);
+    assert.equal(scope.allowDependabot, false);
+  }
+  const dependabot = sameRepoPullRequestScope({ baseRef: 'dev', defaultBranch: 'dev', fromDependabot: true });
+  assert.deepEqual(commitRange(dependabot), ['origin/dev..HEAD']);
+  assert.equal(dependabot.allowDependabot, true);
+  assert.equal(dependabot.allowExternalAuthors, false);
 });
