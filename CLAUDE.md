@@ -32,3 +32,11 @@
 
 - 本机先跑 `cargo fmt --check`、`cargo clippy --all-targets -- -D warnings`、`cargo test`；开 PR（或对 `feat/*` 分支手动触发 `workflow_dispatch`）后以 CI 为准，因为推 `feat/*` 本身不触发 CI；macOS universal2 只在 CI 上编。
 - CI：Windows x64（MSVC，静态 CRT `/MT`）与 macOS universal2 跑 `cargo fmt --check`、`cargo clippy -D warnings`、`cargo test`；精度基准（`accuracy` job，ubuntu，合成鼓组）与许可检查（`cargo deny`）另有 job。
+
+## 5. 标签
+
+词表的唯一真源是 [.github/labels.json](./.github/labels.json)，各标签的判据见[组织标签标准](https://github.com/synchain-oss/ci-workflows/blob/main/labels/README.md)。不要在 GitHub 上临时新建词表外的标签。
+
+- agent 开 issue：恰好一个 `type/` 加一个 `prio/`，不打 `status/needs-triage`。
+- 评审里留到以后做的意见，开 issue 时另加 `source/review`。
+- PR 同样恰好一个 `type/` 加一个 `prio/`，有关联 issue 时沿用它的。

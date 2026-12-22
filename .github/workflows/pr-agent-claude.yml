@@ -32,6 +32,9 @@ jobs:
       reasoning_effort: xhigh
       base_branches: '["*"]'
       secondary_on_bases: '["dev"]'
+      # No automatic "Review effort" / "Possible security concern" labels: they are not in the
+      # vocabulary of .github/labels.json.
+      review_labels: false
       # Keep this list identical to pr-agent.yml: the two runs must look at the same files.
       # Cargo.lock is generated, the bench annotations are data, and docs/ is prose. The output
       # contract (docs/output.md) is deliberately not ignored: it is the review focus.

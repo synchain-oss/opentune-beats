@@ -83,7 +83,8 @@ node scripts/ci-checks.mjs assets    # 无音频与模型文件
 node scripts/ci-checks.mjs pull-request-target
 ```
 
-依赖许可由 `cargo deny` 检查（`deny.toml`；CI 的 `licenses` job）。CI 的 `beats-gate` 是唯一必需的检查。
+依赖许可由 `cargo deny` 检查（`deny.toml`；CI 的 `licenses` job）。合并到 `dev` 的必需检查是
+`beats-gate`（CI 各 job 的汇总）与 `branch-gate`。
 
 `node scripts/ci-checks.mjs` 的文本检查扫描**已跟踪与未被忽略的文件**；被 `.gitignore` 忽略的（如本地
 `models/`、`target/`、`.cache/`）不扫描。
@@ -129,3 +130,12 @@ node bench/score.mjs --map bench/maps/gaps.json --analysis bench/out/gaps.json
   [docs/RELEASE.md](./docs/RELEASE.md)，`workflow_dispatch` 演练不建 Release）。
 - 发布资产：`opentune-beats-<ver>-win-x64.zip`、`opentune-beats-<ver>-macos-universal2.tar.gz`、
   三个模型文件与 `SHA256SUMS`。
+
+## 10. 标签
+
+词表见 [.github/labels.json](./.github/labels.json)，各标签的判据见[组织标签标准](https://github.com/synchain-oss/ci-workflows/blob/main/labels/README.md)。
+
+- 外部贡献者不用管标签：类型、优先级和 `source/external` 由维护者在分拣时补。
+- 维护者和 AI agent 直接开 issue 时：恰好一个 `type/` 加一个 `prio/`，不打 `status/needs-triage`；评审里留到以后
+  做的意见另加 `source/review`。
+- PR 同样恰好一个 `type/` 加一个 `prio/`，有关联 issue 时沿用它的。
