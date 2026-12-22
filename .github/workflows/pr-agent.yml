@@ -8,7 +8,8 @@ name: PR Agent Code Review
 # reviewer there. claude-review.yml and pr-agent-claude.yml run on every base branch.
 # It runs again on every push; draft, fork and bot pull requests are skipped by the central
 # workflow. The model (one model, no fallback), the limits, the timeouts and the pinned pr-agent
-# image all live in Synchain-oss/ci-workflows/pr-agent.yml; this file holds only the ignore list.
+# image all live in Synchain-oss/ci-workflows/pr-agent.yml; this file holds only the provider, the
+# ignore list and the comment and label switches.
 #
 # No workflow in this repository uses pull_request_target.
 on:
@@ -31,6 +32,9 @@ jobs:
       # edits the newest comment carrying pr-agent's marker, whichever run wrote it, so one run
       # would overwrite the other's review; every run posts a new comment instead.
       persistent_comments: false
+      # No automatic "Review effort" / "Possible security concern" labels: they are not in the
+      # vocabulary of .github/labels.json.
+      review_labels: false
       # Keep this list identical to pr-agent-claude.yml: the two runs must look at the same files.
       ignore_globs: '["Cargo.lock", "**/*.lock", "bench/**", "LICENSES/**", "THIRD-PARTY-NOTICES*"]'
     secrets:

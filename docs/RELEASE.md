@@ -34,10 +34,22 @@ Naming rules:
    `prod` after review. `prod` is the only branch releases are built from. The version must be
    `x.y.z`: only final versions are released, never a pre-release (no `-rc.1` or similar suffix);
    the preflight job and `scripts/release-notes.mjs` both reject anything else.
-2. **Push the tag.** Create `v<version>` at the `prod` commit and push it:
+2. **Check for release blockers.** Run the three commands below. The first must print both label
+   names: a search for a missing label returns an empty list, not an error. If either search lists
+   an issue, hold the release until that issue is closed and its fix is on `prod` (merge `dev` into
+   `prod` again), then repeat this step; a command that fails does not count as a pass. The searches
+   do not show an issue that was closed after the merge in step 1: if a blocker was fixed on `dev`
+   since then, merge `dev` into `prod` again before tagging.
+
+   ```bash
+   gh label list -R synchain-oss/opentune-beats --limit 200 --json name --jq '.[].name' | grep -Fx -e flag/release-blocker -e prio/P0
+   gh issue list -R synchain-oss/opentune-beats --search "is:issue is:open label:flag/release-blocker"
+   gh issue list -R synchain-oss/opentune-beats --search "is:issue is:open label:prio/P0"
+   ```
+3. **Push the tag.** Create `v<version>` at the `prod` commit and push it:
    `git tag v0.1.0 && git push origin v0.1.0`. The tag name must be `v` plus the `Cargo.toml`
    version, or the run stops in `preflight`.
-3. **Let the workflow run.** A tag push starts, in order:
+4. **Let the workflow run.** A tag push starts, in order:
    - `preflight`: the tag names the `Cargo.toml` version and points at a commit reachable from
      `prod` (`git merge-base --is-ancestor`);
    - `checks`: the whole CI suite through `workflow_call` (`ci.yml`: fmt, clippy, tests,
@@ -49,9 +61,9 @@ Naming rules:
    - `package`: collect the assets, write `SHA256SUMS`, generate the release body with
      `scripts/release-notes.mjs` and check it with `scripts/check-attribution.mjs`;
    - `release`: create the release as a **draft**, with all assets and that body.
-4. **Review the draft.** Check the asset list (five files plus `SHA256SUMS`), the digests in the
+5. **Review the draft.** Check the asset list (five files plus `SHA256SUMS`), the digests in the
    body, and the body text. Then promote the draft in the GitHub UI.
-5. **Record the digests in the caller.** Copy the SHA-256 of the two archives and of the three
+6. **Record the digests in the caller.** Copy the SHA-256 of the two archives and of the three
    model files into the manifest of the `beat-grid` skill. They come from `SHA256SUMS` and from the
    release body; the model digests only change when the pinned URLs in `scripts/fetch-models.mjs`
    change.
