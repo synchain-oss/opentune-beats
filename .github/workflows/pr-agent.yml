@@ -25,7 +25,7 @@ jobs:
       contents: read
       issues: write
       pull-requests: write
-    uses: Synchain-oss/ci-workflows/.github/workflows/pr-agent.yml@faaf396d7cdc2e98951f3745fe8badcac3efceb7 # v2.0.0
+    uses: Synchain-oss/ci-workflows/.github/workflows/pr-agent.yml@c28af56ef0570f9ef1cc6beecc9d5bdf9a330c87 # v2.3.0
     with:
       provider: opencode-go
       # pr-agent-claude.yml also comments on a pull request into dev. In persistent mode each run
