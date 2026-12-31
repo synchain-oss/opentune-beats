@@ -5,7 +5,7 @@
 > Give it a backing track and it finds the beats, the first beat of each bar and the tempo of each section, and prints them as JSON.
 
 <p align="center"><img src="docs/images/readme/beat-grid-en.png" alt="Output of opentune-beats for a test track: the waveform with 97 beats and 25 downbeats, two tempo sections of 100.00 and 120.05 BPM, a close-up of the tempo change, and the tempoChanges part of the JSON." width="820"></p>
-<p align="center"><sub>Real output of opentune-beats 0.1.0 on the project's synthetic test track: two tempo sections, 100 and 120 BPM. Beats right after the change can come late.</sub></p>
+<p align="center"><sub>Real output of opentune-beats 0.1.0 on the project's synthetic test track: two tempo sections, 100 and 120 BPM. The errors show too: after the change the first beat is late and the second is missing, and two extra beats are reported at the end.</sub></p>
 
 When a song changes tempo, a single BPM number does not describe it. OpenTune Beats is a small command-line tool
 that analyses the backing track and gives each section its own tempo, so the timing of a vocal can be corrected
@@ -16,8 +16,7 @@ for you. Scripts and other tools can run it directly.
 [Website](https://www.synchain.ca/) · [Releases](https://github.com/synchain-oss/opentune-beats/releases) · [Quick start](#quick-start) · [Output format](docs/output.md)
 
 **State:** early release, version 0.1.0. The programs for Windows x64 and macOS and the model files are on
-[Releases](https://github.com/synchain-oss/opentune-beats/releases). 0.1.0 is also the newest code: since the release
-only the documentation and the CI setup have changed.
+[Releases](https://github.com/synchain-oss/opentune-beats/releases).
 
 OpenTune Beats is made by [Synchain](https://www.synchain.ca/). It is not an official OpenTune project; OpenTune is a
 project of DAYA STUDIO.
@@ -34,8 +33,8 @@ project of DAYA STUDIO.
   JSON names the input file without its folder.
 
 **Known limits:** it only measures. It does not correct the timing and does not set a project tempo. It needs the
-backing track or the full mix, because beat tracking on a vocal alone is unreliable. Right after a tempo change the
-beats can come late, and a short section next to a change can be measured wrong. The input has to be a WAV file. More
+backing track or the full mix, because beat tracking on a vocal alone is unreliable. Right after a tempo change
+beats can come late or be missed, and a short section next to a change can be measured wrong. The input has to be a WAV file. More
 under [Limitations](#limitations).
 
 ## Quick start
@@ -141,7 +140,8 @@ annotations and the generation scripts, never audio.
 ## Limitations
 
 - A tempo change is followed with a delay: the model keeps the previous tempo for a while, so the
-  beats around a change can be a frame or more late.
+  beats around a change can come late or be missed.
+- One or two extra beats can be reported after the music ends.
 - A short section next to a tempo change can be measured wrong. In our tests with synthetic tracks, a
   section of about 6 bars was unreliable, the `small` model did worse than `final`, and a wrong reading
   did not always come with a warning.

@@ -5,7 +5,7 @@
 > 给它一条伴奏，它会找出拍点、小节首拍和每一段的速度，结果是一份 JSON。
 
 <p align="center"><img src="docs/images/readme/beat-grid-zh.png" alt="opentune-beats 对一条测试音轨的输出：波形上标出 97 拍和 25 个小节首拍，100.00 与 120.05 BPM 两个速度段，变速处的放大图，以及 JSON 里的 tempoChanges 片段。" width="820"></p>
-<p align="center"><sub>opentune-beats 0.1.0 对项目自带合成测试曲的真实输出：识别出 100 与 120 BPM 两段。变速后的头几拍可能偏晚。</sub></p>
+<p align="center"><sub>opentune-beats 0.1.0 对项目自带合成测试曲的真实输出：识别出 100 与 120 BPM 两段。图里也看得到误差：变速后第一拍偏晚，第二拍漏了，结尾多报两拍。</sub></p>
 
 一首歌中途变速时，一个 BPM 数字描述不了它。OpenTune Beats 是一个小巧的命令行工具，它分析伴奏，给每一段测出各自的速度，
 人声的节奏就可以一段一段地修。[OpenTune MCP Server](https://github.com/synchain-oss/opentune-mcp-server)
@@ -14,7 +14,7 @@
 [官网](https://www.synchain.cn/zh) · [Releases](https://github.com/synchain-oss/opentune-beats/releases) · [快速开始](#快速开始) · [输出格式](docs/output.md)
 
 **状态：** 早期版本 0.1.0。Windows x64 和 macOS 的程序以及模型文件都在
-[Releases](https://github.com/synchain-oss/opentune-beats/releases) 页面。0.1.0 也是最新的代码：发布之后只改过文档和 CI 配置。
+[Releases](https://github.com/synchain-oss/opentune-beats/releases) 页面。
 
 OpenTune Beats 由 [Synchain](https://www.synchain.cn/zh) 制作，不是 OpenTune 官方项目；OpenTune 是 DAYA STUDIO 的项目。
 
@@ -26,7 +26,7 @@ OpenTune Beats 由 [Synchain](https://www.synchain.cn/zh) 制作，不是 OpenTu
 - **方便脚本调用。** 结果是打印到标准输出的 JSON，日志走标准错误。JSON 里只写输入文件的名字，不带所在的文件夹。
 
 **已知局限：** 它只负责测量，不修节奏，也不设置工程速度。请给它伴奏或原曲混音，因为纯人声上的节拍跟踪不可靠。
-变速后的头几拍可能偏晚，紧挨着变速点的短段落可能测错。输入必须是 WAV 文件。详见[局限](#局限)。
+变速后的头几拍可能偏晚或漏掉，紧挨着变速点的短段落可能测错。输入必须是 WAV 文件。详见[局限](#局限)。
 
 ## 快速开始
 
@@ -116,7 +116,8 @@ OpenTune 工程只有一个速度。分段的 tempo map 用来修正人声节奏
 
 ## 局限
 
-- 变速会被滞后跟随：模型在变速后会沿用旧速度一段时间，变速点附近的拍点可能晚一帧甚至更多。
+- 变速会被滞后跟随：模型在变速后会沿用旧速度一段时间，变速点附近的拍点可能偏晚，也可能漏掉。
+- 音乐结束后可能多报一两拍。
 - 紧挨着变速点的短段落可能测错。我们用合成音轨测试时，6 小节左右的段落不可靠，`small` 模型比 `final` 更差，
   而且测错时不一定带有警告。
 - 空白不会被补出来：`beats` 只保留模型报出的拍点。两段之间的空白由 `segments[].gapAfterSec` 描述，
